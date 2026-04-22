@@ -1,0 +1,41 @@
+{
+  "_comment": "Copy this to ~/.claude/settings.json and fill in your OWN tokens. DO NOT commit filled version to git.",
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "Read(*)",
+      "Write(*)",
+      "Edit(*)",
+      "Glob(*)",
+      "Grep(*)",
+      "Agent(*)",
+      "WebFetch(*)",
+      "WebSearch(*)",
+      "TodoWrite(*)",
+      "NotebookEdit(*)",
+      "Task(*)"
+    ],
+    "defaultMode": "default"
+  },
+  "enabledPlugins": {},
+  "language": "en",
+  "autoUpdatesChannel": "latest",
+  "mcpServers": {
+    "_comment_notion": "Get your Notion integration token at https://www.notion.so/my-integrations",
+    "notion": {
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": {
+        "OPENAPI_MCP_HEADERS": "{\"Authorization\": \"Bearer YOUR_NOTION_TOKEN_HERE\", \"Notion-Version\": \"2022-06-28\"}"
+      }
+    },
+    "_comment_obsidian": "Optional. Requires: npm install -g obsidian-mcp. Replace path with your vault location.",
+    "obsidian": {
+      "command": "node",
+      "args": [
+        "REPLACE_WITH_PATH_TO/obsidian-mcp/build/main.js",
+        "REPLACE_WITH_PATH_TO_YOUR_VAULT"
+      ]
+    }
+  }
+}
